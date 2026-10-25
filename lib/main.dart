@@ -390,7 +390,7 @@ class Node {
   }
 
   @override
-  int get hashCode => row.hashCode ^ col.hashCode;
+  int get hashCode => Object.hash(row, col);
 }
 
 class NodeWithCost implements Comparable<NodeWithCost> {
