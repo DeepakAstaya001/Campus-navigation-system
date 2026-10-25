@@ -288,16 +288,17 @@ class _PathfindingScreenState extends State<PathfindingScreen> {
           onSelected(selected);
         }
       },
-      child: AbsorbPointer(
-        child: TextField(
-          decoration: InputDecoration(
-            labelText: label,
-            suffixIcon: Icon(Icons.search),
-            filled: true,
-            fillColor: Colors.grey[200],
-          ),
-          controller: TextEditingController(text: selectedLocation),
+      // Read-only field: avoids creating an undisposed
+      // TextEditingController on every rebuild.
+      child: InputDecorator(
+        isEmpty: selectedLocation == null,
+        decoration: InputDecoration(
+          labelText: label,
+          suffixIcon: Icon(Icons.search),
+          filled: true,
+          fillColor: Colors.grey[200],
         ),
+        child: Text(selectedLocation ?? ''),
       ),
     );
   }
