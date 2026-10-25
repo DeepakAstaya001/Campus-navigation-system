@@ -77,8 +77,8 @@ dependencies:
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/marwadi-navigation-app.git
-   cd marwadi-navigation-app
+   git clone https://github.com/DeepakAstaya001/Campus-navigation-system.git
+   cd Campus-navigation-system
    ```
 
 2. **Install dependencies**
@@ -142,23 +142,31 @@ flutter build ios --release
 ### Project Structure
 ```
 lib/
-├── main.dart                 # Main application entry point
-├── screens/
-│   └── pathfinding_screen.dart  # Navigation interface
+├── main.dart                 # App entry, navigation screen, search and path painter
 ├── models/
-│   ├── node.dart            # Graph node representation
-│   └── node_with_cost.dart   # A* algorithm support
-├── services/
-│   └── pathfinding_service.dart  # A* implementation
-└── widgets/
-    ├── path_painter.dart     # Custom path drawing
-    └── location_search.dart  # Search functionality
+│   └── node.dart             # Grid node and priority-queue entry for A*
+├── data/
+│   └── floor_data.dart       # Walkable grid and room locations per floor
+└── services/
+    └── pathfinding.dart      # A* search over a floor grid
+
+test/
+└── pathfinding_test.dart     # Unit tests for A* and floor data
 
 assets/
 ├── Floor_0.svg through Floor_6.svg  # Floor plan graphics
 ├── marwadi.png              # University logo
 └── tiles/                   # Additional map resources
 ```
+
+### Running Tests
+```bash
+flutter test
+```
+The tests check the A* search and validate the floor data: every room must be on a walkable cell and reachable from the Entrance.
+
+### Adding or Editing a Floor
+All floors currently share one corridor grid and room list in `lib/data/floor_data.dart`. To give a floor its own layout, replace its entry in `floorMatrices` / `floorLocations` and run `flutter test` to confirm every room is still reachable.
 
 ### Key Algorithms
 - **A* Pathfinding**: Implements heuristic-based optimal path finding
@@ -187,7 +195,8 @@ We welcome contributions to improve the Marwadi University Navigation Applicatio
 - **GPS Integration**: Currently uses manual location selection (future enhancement planned)
 - **Real-time Updates**: Static floor plans (dynamic updates planned)
 - **Accessibility**: Limited accessibility features (improvements planned)
-- **Offline Support**: Requires internet connection for initial map loading
+- **Shared Floor Layout**: All floors use the same corridor grid, so routes on floors with a different layout may be inaccurate
+- **Single-floor Routes**: Start and destination must be on the selected floor
 
 ## 🔮 Future Enhancements
 
@@ -202,13 +211,13 @@ We welcome contributions to improve the Marwadi University Navigation Applicatio
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.
 
 ## 📞 Support
 
 For support, questions, or suggestions:
 - **Email**: support@marwadiuniversity.ac.in
-- **GitHub Issues**: [Create an issue](https://github.com/yourusername/marwadi-navigation-app/issues)
+- **GitHub Issues**: [Create an issue](https://github.com/DeepakAstaya001/Campus-navigation-system/issues)
 - **University Website**: [Marwadi University](https://www.marwadiuniversity.ac.in)
 
 ## 🙏 Acknowledgments
@@ -221,6 +230,3 @@ For support, questions, or suggestions:
 ---
 
 **Built with ❤️ for Marwadi University Community**
-# Campus-navigation-system
-# Campus-navigation-system
-# Campus-navigation-system
