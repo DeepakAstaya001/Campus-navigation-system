@@ -234,18 +234,7 @@ class _PathfindingScreenState extends State<PathfindingScreen> {
           SizedBox(height: 10),
           // Navigate button
           ElevatedButton(
-            onPressed: () {
-              if (selectedStartLocation != null &&
-                  selectedEndLocation != null) {
-                Node startNode =
-                    floorLocations[selectedFloor][selectedStartLocation]!;
-                Node endNode =
-                    floorLocations[selectedFloor][selectedEndLocation]!;
-                setState(() {
-                  path = aStarSearch(startNode, endNode); // Update the path
-                });
-              }
-            },
+            onPressed: _navigate,
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.blue,
             ),
@@ -259,6 +248,30 @@ class _PathfindingScreenState extends State<PathfindingScreen> {
     );
   }
 
+  void _navigate() {
+    Node? startNode = floorLocations[selectedFloor][selectedStartLocation];
+    Node? endNode = floorLocations[selectedFloor][selectedEndLocation];
+
+    if (startNode == null || endNode == null) {
+      _showMessage('Please select both a current and a destination location');
+      return;
+    }
+
+    List<Node> newPath = aStarSearch(startNode, endNode);
+    if (newPath.isEmpty) {
+      _showMessage('No route found between these locations');
+    }
+    setState(() {
+      path = newPath; // Update the path
+    });
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
   // Search bar for locations
   Widget _buildSearchBar(BuildContext context, String label,
       String? selectedLocation, ValueChanged<String> onSelected) {
@@ -268,7 +281,10 @@ class _PathfindingScreenState extends State<PathfindingScreen> {
           context: context,
           delegate: LocationSearchDelegate(floorLocations[selectedFloor]),
         );
-        if (selected != null) {
+        // Back button returns '' and free text may not be a real room,
+        // so only accept names that exist on this floor.
+        if (selected != null &&
+            floorLocations[selectedFloor].containsKey(selected)) {
           onSelected(selected);
         }
       },
@@ -305,12 +321,8 @@ class LocationSearchDelegate extends SearchDelegate<String> {
 
   @override
   Widget buildResults(BuildContext context) {
-    return ListTile(
-      title: Text(query),
-      onTap: () {
-        close(context, query);
-      },
-    );
+    // Show the matching rooms instead of echoing the raw query back.
+    return buildSuggestions(context);
   }
 
   @override
